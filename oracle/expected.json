@@ -1,0 +1,845 @@
+{
+ "models/binary_least_squares.py": {
+  "source": "binary-quadratic/bls.py",
+  "kind": "derived",
+  "note": "Upstream draws its data at random. Reference by Gurobi.",
+  "expected": {
+   "objective": 5.557793684184368,
+   "x": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "models/binary_quadratic.py": {
+  "source": "binary-quadratic/qp.py, example.py",
+  "kind": "derived",
+  "note": "The notebook draws its matrix without a seed. Reference by Gurobi.",
+  "expected": {
+   "objective": -65.48013281392136,
+   "random_25": {
+    "objective": -65.48013281392136,
+    "x": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "bqp50-1": {
+    "objective": -2098.0
+   },
+   "bqp100-1": {
+    "objective": -7970.0
+   },
+   "gka4a": {
+    "objective": -8598.0
+   }
+  }
+ },
+ "models/binary_quadratic_branch_and_bound.py": {
+  "source": "binary-quadratic/binquad.py, branchbound.py",
+  "kind": "derived",
+  "note": "The notebook draws its matrix without a seed. Reference by Gurobi, the root bound by the semidefinite relaxation in CVXPY.",
+  "expected": {
+   "objective": -65.48013281392136,
+   "x": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "root_bound": -65.76510951345792
+  }
+ },
+ "models/convex_density.py": {
+  "source": "mle-convex-density-function/MLEConvexDensityFunction.py",
+  "kind": "derived",
+  "note": "The notebook draws its samples without a seed.",
+  "expected": {
+   "objective": -33.27179106833555,
+   "geometric_mean": 0.4352673771048532,
+   "clusters": 33,
+   "clustered": -33.304947299930234
+  }
+ },
+ "models/convex_function_fit.py": {
+  "source": "pwl-convex-approximation/pwl-convex-approximation.py",
+  "kind": "derived",
+  "note": "The export prints 0.212510886. CLARABEL, CPLEX and COPT agree on 0.212507319 for the data drawn with the seed of the notebook, so this value is used.",
+  "expected": {
+   "objective": 0.21250731887589408
+  }
+ },
+ "models/cvar_portfolio.py": {
+  "source": "stochastic-risk/stochastic-risk-measures.py",
+  "kind": "derived",
+  "note": "Upstream prints no values. The run with exponent 2 is an addition.",
+  "expected": {
+   "cvar": 0.017147864648809127,
+   "log_exp_cr": 0.017210083044044002,
+   "hmcr": 0.03695156713403573,
+   "hmcr_q=2": 0.032821841840293665
+  }
+ },
+ "models/distributionally_robust_portfolio.py": {
+  "source": "dist-robust-portfolio/SimSet1.py",
+  "kind": "derived",
+  "note": "Upstream draws its samples without a seed. Reference by HiGHS.",
+  "expected": {
+   "certificates": [
+    -1.3799324575084708,
+    -1.3775575218688043,
+    -1.3701207794911154,
+    -1.3472717017651317,
+    -1.2790674843600005,
+    -1.103748132898457,
+    -0.6402725698687712,
+    0.5077994033463525,
+    3.9950377966604824
+   ]
+  }
+ },
+ "models/distributionally_robust_portfolio_radius.py": {
+  "source": "dist-robust-portfolio/SimSet2.py, SimSet3.py",
+  "kind": "derived",
+  "note": "Upstream draws its samples without a seed. Reference by HiGHS. Of several equally good radii the smallest is used.",
+  "expected": {
+   "holdout_radius": 0.09,
+   "holdout": -0.7825948895354266,
+   "kfold_radius": 0.019200000000000002,
+   "kfold": -1.4627470944950707,
+   "bootstrap_radius": 0.2,
+   "bootstrap": -0.08876025371172046
+  }
+ },
+ "models/exact_cover.py": {
+  "source": "exact-planar-cover/exactcover.py",
+  "kind": "derived",
+  "note": "24 and 172 are published, as is the infeasibility of the defective square; the value of the certificate, which is scaled to weights in [-1, 1], is computed with HiGHS.",
+  "expected": {
+   "tetris_once": {
+    "covered": 24
+   },
+   "tetris_holes": {
+    "covered": 172
+   },
+   "defective_square": {
+    "covered": null,
+    "certificate": -2.0
+   },
+   "square_21": {
+    "covered": 441
+   },
+   "rectangle_22_27": {
+    "covered": 594
+   }
+  }
+ },
+ "models/filter_design.py": {
+  "source": "filterdesign/filterdesign.py",
+  "kind": "published",
+  "expected": {
+   "objective": 0.07273159968
+  }
+ },
+ "models/fsparc.py": {
+  "source": "f-sparc/fsparc.py",
+  "kind": "published",
+  "note": "Published for the instance with 15 channels, solved with a gap of at most 1e-4 and a feasibility tolerance of 4e-9; the MIP with tangents gives 20.886246523. The power is printed with three decimals. The instance with 10 channels has no reference.",
+  "rtol": 2e-05,
+  "expected": {
+   "objective": 20.8862435286,
+   "15_3_0.85": {
+    "used_power": 14.422
+   }
+  }
+ },
+ "models/fusion_intro_regression.py": {
+  "source": "fusion-intro/fusion.py",
+  "kind": "derived",
+  "note": "The notebook draws its data without a seed, so its printed objectives differ.",
+  "rtol": 1e-05,
+  "expected": {
+   "regression": {
+    "objective": 1.7193348310177996,
+    "x": [
+     -0.7743878312758419,
+     -0.3693259972594543,
+     0.601734615367907,
+     0.29815564901955943,
+     -0.33198637364455486,
+     0.5868969864372117
+    ]
+   },
+   "restricted": {
+    "objective": 2.110682191557831,
+    "x": [
+     0.254418937473494,
+     0.346271156003473,
+     0.3779327552336373,
+     0.4722563866607919,
+     -0.07177750044645957,
+     -0.317441967285992
+    ]
+   },
+   "exponential": {
+    "objective": 3.78794310404863,
+    "x": [
+     0.34967649189717276,
+     0.6178789188577175,
+     0.26673987090394824,
+     0.44175272729501736,
+     -0.17002878574199365,
+     -0.8434211743785102
+    ]
+   }
+  }
+ },
+ "models/fusion_intro_semidefinite.py": {
+  "source": "fusion-intro/fusion.py",
+  "kind": "published",
+  "note": "X is published with 8 decimals; the objective is the sum of its elements.",
+  "expected": {
+   "objective": 38.14107482,
+   "X": [
+    [
+     1.14650871,
+     1.32537831,
+     1.19684649,
+     1.45107744,
+     1.49298531
+    ],
+    [
+     1.32537831,
+     1.53215379,
+     1.38356941,
+     1.67746355,
+     1.72590956
+    ],
+    [
+     1.19684649,
+     1.38356941,
+     1.24939437,
+     1.5147874,
+     1.55853525
+    ],
+    [
+     1.45107744,
+     1.67746355,
+     1.5147874,
+     1.83655452,
+     1.88959517
+    ],
+    [
+     1.49298531,
+     1.72590956,
+     1.55853525,
+     1.88959517,
+     1.94416765
+    ]
+   ]
+  }
+ },
+ "models/geometric_programs.py": {
+  "source": "gp-toolbox/gptoolbox.py",
+  "kind": "derived",
+  "note": "The first objective is published. The point printed with it is only accurate to 4e-5, so x is computed. The other values are closed forms or limits; x^2 and x^-3 have no minimum for x > 0.",
+  "expected": {
+   "objective": 10.98164350603949,
+   "tutorial": {
+    "x": {
+     "x": 3.144684727444573,
+     "y": 2.431116116071341,
+     "z": 1.325977509362687
+    }
+   },
+   "both_signs": {
+    "objective": 1.960131704207789,
+    "x": {
+     "x": 1.0844717711976986
+    }
+   },
+   "only_positive": {
+    "status": "no optimal solution"
+   },
+   "only_negative": {
+    "status": "no optimal solution"
+   },
+   "constrained": {
+    "objective": 1
+   }
+  }
+ },
+ "models/hierarchical_assignment.py": {
+  "source": "hierarchical-model/hierarchical.py",
+  "kind": "published",
+  "expected": {
+   "objective": 133.695,
+   "affinity": [
+    261.5297,
+    330.5364,
+    355.593,
+    355.593,
+    355.593,
+    379.2744,
+    381.6144,
+    397.053,
+    397.053,
+    398.6881,
+    412.1193
+   ]
+  }
+ },
+ "models/huber_regression.py": {
+  "source": "leastsquares/regression-leastsquares.py",
+  "kind": "derived",
+  "expected": {
+   "objective": 0.006551119405874413,
+   "w": [
+    -0.9982150415003566,
+    0.46215298040586567,
+    -1.894519351771469,
+    1.4315030130462705
+   ],
+   "least_squares": {
+    "objective": 0.1225496624308661,
+    "w": [
+     -0.9937611904983722,
+     0.38278373591438425,
+     -1.6159266157397307,
+     1.2198458524754923
+    ]
+   }
+  }
+ },
+ "models/iis_deletion_filter.py": {
+  "source": "iis-deletion-filter/DeletionFilter.py",
+  "kind": "derived",
+  "note": "Reference by a MIP over the Farkas certificates: this is the only infeasible set of at most six bounds. The notebook finds another irreducible set, with seven bounds, because it tests them in a random order.",
+  "expected": {
+   "size": 6,
+   "irreducible": [
+    "d0 >=",
+    "d1 >=",
+    "s0 <=",
+    "s2 <=",
+    "x33 >= 0",
+    "x34 >= 0"
+   ]
+  }
+ },
+ "models/kmeans.py": {
+  "source": "kmeans-clustering/kmeans.py",
+  "kind": "published",
+  "expected": {
+   "squared": {
+    "objective": 29.90062629196
+   },
+   "euclidean": {
+    "objective": 20.85286741329
+   }
+  }
+ },
+ "models/lasso.py": {
+  "source": "leastsquares/regression-leastsquares.py",
+  "kind": "derived",
+  "expected": {
+   "lasso": [
+    0.1601350838033103,
+    0.037993994354060937,
+    0.019735790162523834,
+    0.015307450658694995,
+    0.012581961178232038
+   ],
+   "ridge": 0.01797263225983035
+  }
+ },
+ "models/least_squares.py": {
+  "source": "leastsquares/regression-leastsquares.py",
+  "kind": "derived",
+  "expected": {
+   "objective": 0.29156246454835477,
+   "w": [
+    -0.9945262679186508,
+    0.587794004887007,
+    -2.246565508189386,
+    1.6527254048300548
+   ]
+  }
+ },
+ "models/linear_regression.py": {
+  "source": "regression/regression.py",
+  "kind": "derived",
+  "expected": {
+   "l2": {
+    "objective": 6.040858149464122,
+    "w": [
+     0.9866292006731595,
+     1.0051468657530118,
+     0.999026482719083,
+     0.9959703323337429,
+     0.9867469473683343,
+     1.0080686005670612,
+     0.9847812888497601,
+     1.0021899832966712,
+     0.9918080191731751,
+     0.982839668227189
+    ]
+   },
+   "p=2": {
+    "objective": 6.040858149464122
+   },
+   "l1": {
+    "objective": 151.6648430187362
+   },
+   "p=3": {
+    "objective": 2.227275287877859
+   },
+   "deadzone": {
+    "objective": 107.33029082622716
+   },
+   "minmax": {
+    "objective": 0.5347999494967896
+   },
+   "largest_20": {
+    "objective": 9.665542354151661
+   }
+  }
+ },
+ "models/max_volume_cuboid.py": {
+  "source": "max-volume-cuboid/maxVolumeCuboid.py",
+  "kind": "published",
+  "expected": {
+   "objective": 1.7453559725528942,
+   "volume": 5.316821124374397
+  }
+ },
+ "models/minimum_sphere.py": {
+  "source": "minimum-ellipsoid/minimum-ellipsoid.py",
+  "kind": "derived",
+  "note": "The notebook draws its points without a seed.",
+  "rtol": 1e-05,
+  "expected": {
+   "objective": 31.25549647981294,
+   "center": [
+    2.3325796190275643,
+    -0.9041439350604126
+   ],
+   "dual": 31.25549647981294
+  }
+ },
+ "models/option_pricing.py": {
+  "source": "option-pricing/utility-option-pricing.py",
+  "kind": "derived",
+  "note": "The published prices differ from the computed ones by up to 7.4e-5, so the reference is computed. It uses linear programs in HiGHS with tangents of the utility.",
+  "expected": {
+   "prices_0.25_years_aversion_0.2": [
+    0.05357405429412879,
+    0.05360574891489911,
+    0.05365166061018456,
+    0.05370957745570411,
+    0.05386792602534085,
+    0.05413040977635954,
+    0.05352651921599971
+   ],
+   "utility": 2.5936755861136622,
+   "exponential_utility": 0.9515753038790045,
+   "prices_0.25_years_aversion_1.0": [
+    0.05332741635359034,
+    0.05335884070658403,
+    0.053404100725987946,
+    0.05346076229077484,
+    0.05327999974392306
+   ],
+   "prices_9_years_aversion_0.2": [
+    0.4181517876990646,
+    0.41815178771975625,
+    0.4181517876894963,
+    0.41815178772516687,
+    0.41815178772460454,
+    0.41284712256615025,
+    0.41815168603668096
+   ],
+   "prices_9_years_aversion_1.0": [
+    0.418151363282567,
+    0.4181517877257257,
+    0.41815178772211425,
+    0.4181517877258009,
+    0.4176737357509438
+   ],
+   "two_stocks_no_cost": [
+    0.04719671192648461,
+    0.04719671192648461,
+    0.04719671192648461,
+    0.04719671192648461,
+    0.04719671192648461
+   ],
+   "two_stocks_one_cost": [
+    0.047196711927250945,
+    0.05371152925822648,
+    0.053533263373264015,
+    0.05337321414175608,
+    0.05325194851345827
+   ],
+   "two_stocks_two_cost": [
+    0.053526519216330115,
+    0.05355663230368911,
+    0.05352727693959494,
+    0.053299309936305946,
+    0.052272539801468676
+   ]
+  }
+ },
+ "models/rank_one_regression.py": {
+  "source": "rank-one-regression/RankOneConvexification.py",
+  "kind": "derived",
+  "note": "The published value is the objective without predictors, the only point that satisfies the condition of the notebook. The value with predictors is computed with Gurobi and indicator constraints; both solvers stop at a gap of 1e-6.",
+  "rtol": 5e-06,
+  "expected": {
+   "objective": 1106282.7864216883,
+   "without_predictors": 2621009.1244
+  }
+ },
+ "models/sinr_optimization.py": {
+  "source": "sinr-optimization/sinr-optimization.py",
+  "kind": "derived",
+  "note": "Published are the logarithm of the largest worst ratio and the sum of inverses; the two linear programs, one of them without code in the tutorial, are computed.",
+  "expected": {
+   "objective": 2.173925223840653,
+   "log_worst": 0.77653439245,
+   "ratios_max_worst": [
+    2.173925223840653,
+    2.173925223840653,
+    2.173925223840653,
+    2.173925223840653,
+    2.173925223840653
+   ],
+   "least_power": 0.34002727582679854,
+   "best_ratio": 100.0,
+   "sum_of_inverses": 2.2330865542
+  }
+ },
+ "models/small_disks_1_enclosing.py": {
+  "source": "facility-location/small_disks.py",
+  "kind": "derived",
+  "note": "The notebook draws its points without a seed.",
+  "expected": {
+   "objective": 3.442686500423084,
+   "center": [
+    0.1785193880196768,
+    -0.03619045128237271
+   ]
+  }
+ },
+ "models/small_disks_2_coverage.py": {
+  "source": "facility-location/small_disks.py",
+  "kind": "derived",
+  "note": "The notebook draws its points without a seed. Reference by enumeration of the disks through two points.",
+  "expected": {
+   "objective": 60
+  }
+ },
+ "models/small_disks_3_radii.py": {
+  "source": "facility-location/small_disks.py",
+  "kind": "derived",
+  "note": "The notebook draws its points without a seed. Reference by a choice among the disks determined by two or three points.",
+  "expected": {
+   "objective": 0.30533215224971466
+  }
+ },
+ "models/small_disks_4_area.py": {
+  "source": "facility-location/small_disks.py",
+  "kind": "derived",
+  "note": "The notebook draws its points without a seed. Reference by a choice among the disks determined by two or three points.",
+  "expected": {
+   "uniform_7": 0.17155583725840795,
+   "uniform_12": 0.16920978287849228,
+   "uniform_20": 0.20723227575008343
+  }
+ },
+ "models/small_disks_5_k_coverage.py": {
+  "source": "facility-location/disks.py",
+  "kind": "derived",
+  "note": "The notebook draws its points without a seed. Reference by a choice among the disks through two points.",
+  "expected": {
+   "uniform_7": 6,
+   "uniform_12": 11,
+   "uniform_20": 15,
+   "normal_7": 4,
+   "normal_12": 3,
+   "normal_20": 4
+  }
+ },
+ "models/spring_equilibrium.py": {
+  "source": "equilibrium/equilibrium.py",
+  "kind": "derived",
+  "note": "Upstream shows only plots.",
+  "expected": {
+   "network": {
+    "objective": -61.73073783082727
+   },
+   "suspended": {
+    "objective": 145.5380698838502
+   }
+  }
+ },
+ "models/string_equilibrium.py": {
+  "source": "equilibrium/equilibrium.py",
+  "kind": "derived",
+  "note": "Upstream shows only plots.",
+  "expected": {
+   "small": {
+    "objective": 0.9455651429180827
+   },
+   "network": {
+    "objective": -32.26425186033232
+   },
+   "six_weights": {
+    "objective": 488.4264200018296
+   },
+   "suspended": {
+    "objective": 157.29956183517112
+   },
+   "catenary": {
+    "objective": 7907.100976586122,
+    "lowest": 0.6809346726655565
+   }
+  }
+ },
+ "models/string_forces.py": {
+  "source": "equilibrium/equilibrium.py",
+  "kind": "derived",
+  "note": "Equal to the energies of the primal problem.",
+  "expected": {
+   "small": {
+    "objective": 0.9455651429180827
+   },
+   "network": {
+    "objective": -32.26425186033232
+   },
+   "six_weights": {
+    "objective": 488.4264200018296
+   },
+   "suspended": {
+    "objective": 157.29956183517112
+   }
+  }
+ },
+ "models/surface_cycles.py": {
+  "source": "surfacecycles/surfaceCycles.py",
+  "kind": "derived",
+  "note": "Upstream shows only plots. Reference by HiGHS on the dual problem.",
+  "expected": {
+   "torus": [
+    594.3538601458135,
+    686.9429737656627
+   ],
+   "surface": [
+    220.6223289839711,
+    214.8722113012264
+   ]
+  }
+ },
+ "models/transformer_design.py": {
+  "source": "transformer-design/transformerdesign.py",
+  "kind": "published",
+  "note": "Published are the logarithm of the objective and a table with two decimals; the tolerance covers its rounding.",
+  "rtol": 0.003,
+  "expected": {
+   "objective": 4.578608609875358,
+   "flux_density_mT": 84.58,
+   "current_density_A_per_mm2": 2.99,
+   "core_loss_W": 1.33,
+   "copper_loss_W": 3.25,
+   "core_mass_g": 61.56,
+   "copper_mass_g": 108.93,
+   "efficiency_percent": 99.53
+  }
+ },
+ "models/truss_topology.py": {
+  "source": "truss-design/TrussTopology.py",
+  "kind": "derived",
+  "note": "The export prints 0.5701.",
+  "expected": {
+   "objective": 0.5700735917540799
+  }
+ },
+ "models/uncertain_inequalities.py": {
+  "source": "approx-uncertain-ineq/hard_uncertain.py",
+  "kind": "derived",
+  "note": "Upstream shows only plots. The second approximation is computed as in the text of the notebook.",
+  "expected": {
+   "exact": [
+    0.7079465823500489,
+    0.7507498838645466,
+    0.7888693988898796,
+    0.8401450758478742
+   ],
+   "approximation_1": [
+    0.7207801075448113,
+    0.7589228089856952,
+    0.8000703913675397,
+    0.8493092282592822
+   ],
+   "approximation_2": [
+    0.7172656497802227,
+    0.757703432613387,
+    0.7978400630937518,
+    0.8472041959521257
+   ]
+  }
+ },
+ "models/unit_commitment.py": {
+  "source": "unitcommitment/ucpMarimo.py",
+  "kind": "derived",
+  "note": "The day with 10 units is solved with a different formulation (sums over start-ups and shut-downs, tangents of the cost) in HiGHS. For the runs with 20 units it is tested that the cost lies between the published bound and the published solution.",
+  "expected": {
+   "objective": 2112179.3338217386,
+   "basic_within_published_bounds": true,
+   "outages_within_published_bounds": true
+  }
+ },
+ "models/wasserstein_barycenter.py": {
+  "source": "wasserstein/wasserstein-bary.py",
+  "kind": "derived",
+  "note": "Other images than upstream. Reference by HiGHS.",
+  "expected": {
+   "objective": 0.23395718354453557
+  }
+ },
+ "models/wasserstein_barycenter_regularized.py": {
+  "source": "wasserstein/wasserstein-bary-reg.py",
+  "kind": "derived",
+  "note": "Other images than upstream. Reference by iterative Bregman projections.",
+  "expected": {
+   "objective": -0.8555487483724118,
+   "barycenter": [
+    0.00015590454505667758,
+    0.00661519061532196,
+    0.027948395333771504,
+    0.04732672713172167,
+    0.0430182148333129,
+    0.02243240775793353,
+    0.003008127534652635,
+    2.5671039508479394e-06,
+    0.0004265953733999172,
+    0.018972279417445267,
+    0.03788516353283947,
+    0.028576859453331913,
+    0.03978174412950284,
+    0.03541604687534096,
+    0.008626047521015985,
+    7.394474544841566e-06,
+    8.819952998248004e-05,
+    0.0039505688359516115,
+    0.006039601859715404,
+    0.03156881383633744,
+    0.04401219739897048,
+    0.02367826794243564,
+    0.001799755583673745,
+    6.322424815701002e-06,
+    7.52079759761687e-08,
+    1.2383757217525688e-05,
+    0.005533165409877577,
+    0.03952091094969914,
+    0.040331839580131784,
+    0.019100273370875158,
+    0.006052989944393888,
+    0.0001310329260649499,
+    9.347779574451468e-10,
+    7.018463945914792e-07,
+    0.0006609727401215448,
+    0.007260063911791609,
+    0.042508889295681716,
+    0.031251323088480665,
+    0.003911826823586043,
+    2.0462770747437757e-05,
+    7.468772742719938e-08,
+    8.815037926290858e-05,
+    0.0005515426469354459,
+    0.000814760995004583,
+    0.008055270859233557,
+    0.03881096214870426,
+    0.02122125156619109,
+    0.0004622972253262054,
+    2.9081602092659763e-06,
+    0.0034323553935095307,
+    0.02089885843633817,
+    0.01794700687305,
+    0.030491707591103704,
+    0.047920453282299755,
+    0.025729629123563882,
+    0.0006266836617733237,
+    3.937319068713921e-06,
+    0.0046473893798591615,
+    0.030171951169480536,
+    0.04139271308838911,
+    0.04344863175969418,
+    0.033288506402738206,
+    0.0023345873720576503,
+    1.8064875636362245e-05
+   ]
+  }
+ }
+}

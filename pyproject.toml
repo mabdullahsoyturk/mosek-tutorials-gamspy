@@ -1,0 +1,25 @@
+[project]
+name = "mosek-tutorials-gamspy"
+version = "0.1.0"
+description = "GAMSPy port of the MOSEK Tutorials"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = ["gamspy>=1.31", "numpy"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "ruff"]
+oracle = ["cvxpy", "clarabel", "highspy", "gurobipy>=14", "scipy", "networkx", "scikit-learn"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
